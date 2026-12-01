@@ -3,6 +3,7 @@
 **Detect first, then follow.** Packaging (pyproject with uv/poetry/pdm/hatch, requirements.txt, setup.py), Python version, type checking (mypy/pyright) and strictness, lint/format (ruff, black, flake8, isort), test runner (pytest/unittest) and fixtures, framework (Django, FastAPI, Flask, scripts, data/ML notebooks).
 
 ## Checks
+- **Generated code**: `*_pb2.py`, OpenAPI clients, Django migrations you didn't author for this change — regenerate from the source (`.proto`, spec, models + `makemigrations`) instead of hand-editing.
 - **Environment**: work inside the project's virtualenv/tooling; don't `pip install` globally; add dependencies through the project's tool and lock file (approval gate).
 - **Types**: annotate new public functions to the project's standard; no blanket `# type: ignore`; `Optional` handled explicitly.
 - **Mutability**: no mutable default arguments; careful with shared module-level state.

@@ -5,6 +5,7 @@ Covers Node (Express, NestJS, Fastify), Laravel/PHP, Django/FastAPI, Spring, Go,
 **Detect first, then follow.** Framework, layering (controllers/services/repositories, modules), ORM/query builder, validation library, auth mechanism, error-response format, job/queue system, migration tool and test setup.
 
 ## Checks
+- **Generated code**: protobuf/gRPC stubs, OpenAPI server stubs, ORM-generated clients and models, sqlc/ent output — edit the `.proto`, spec, schema or query files and regenerate; never patch the stubs.
 - **Validation**: every input validated at the boundary (body, query, params, headers, files); reject unknown fields where the project does.
 - **AuthN/AuthZ**: every new endpoint authenticated as intended; authorisation checks ownership/role, not just "logged in"; no IDOR (accessing another user's resource by changing an ID).
 - **Database**: N+1 queries, missing indexes for new filters/sorts, transactions around multi-step writes, migrations that lock big tables, reversible migrations, no raw SQL with string concatenation.

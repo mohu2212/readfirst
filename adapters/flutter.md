@@ -3,6 +3,7 @@
 **Detect first, then follow.** Identify the state management (BLoC/Cubit, Riverpod, Provider, GetX, MobX, setState), the architecture (feature-first, clean architecture layers, MVC/MVVM), DI (get_it, injectable, Riverpod), routing (go_router, auto_route, Navigator) and networking (Dio, http, Retrofit) the project already uses. Do not introduce a second one.
 
 ## Checks
+- **Generated code**: `*.g.dart`, `*.freezed.dart`, `*.gr.dart`, `*.config.dart`, `firebase_options.dart`, l10n output — change the annotated source or config and run `dart run build_runner build --delete-conflicting-outputs` (or the project's script). **FlutterFlow**: code it regenerates is owned by the FlutterFlow editor; changes belong in FlutterFlow itself or in its custom code / custom widgets / custom actions areas. If you can't regenerate, the change is Not verified — say what to regenerate.
 - **Lifecycle**: work started in `initState` / `build` / `didChangeDependencies`; `build` must stay pure — no API calls, no subscriptions. Duplicate requests usually mean something is created or triggered in `build`, a provider/bloc is recreated on rebuild, or an event fires on both init and resume.
 - **Disposal**: controllers, streams, subscriptions, timers, animation controllers disposed; no `setState`/`emit` after dispose or close; `mounted` / `context.mounted` checked after `await` before using `context`.
 - **State**: immutable state with `copyWith` and value equality where the project uses it; loading / success / failure each represented; errors don't leave a spinner running forever.

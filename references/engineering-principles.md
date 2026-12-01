@@ -12,6 +12,14 @@ These apply to every workflow. They are short on purpose.
 - One concern per change. Formatting, renames and refactors go in their own change.
 - Don't touch files you don't need to. Don't reformat lines you didn't change.
 
+## Generated code
+Some files are produced by a tool (FlutterFlow, `build_runner`/freezed/json_serializable, protobuf/gRPC, OpenAPI/GraphQL codegen, ORM clients, scaffolders). Edits to them are overwritten on the next build.
+- **Detect** generated output by evidence, not folder names alone: "GENERATED CODE – DO NOT MODIFY"-style headers, `part '*.g.dart'` / `*.freezed.dart`, codegen config (`build.yaml`, `codegen.yml`, `openapitools.json`, `buf.gen.yaml`, `prisma/schema.prisma`), tool-owned folders, `.gitignore`/linguist entries, and build scripts.
+- **Never edit generated output directly** by default. Find the source of truth (the annotated class, schema, spec, `.proto`, or the tool's own UI / custom-code area) and change that.
+- **Regenerate** with the project's own command, then inspect the resulting diff — confirm the generated change is what you intended and nothing unrelated moved.
+- If you cannot regenerate (tool is a GUI like FlutterFlow, missing CLI, no access), report the change as **Not verified** and tell the user exactly what to regenerate and what to check.
+- Exception: edit generated files directly only when the project's documented workflow explicitly requires it — and say so in the report.
+
 ## Dependencies
 - Prefer the standard library and what the project already uses.
 - A new dependency needs a reason: what it replaces, its maintenance status, licence and size. Ask first.

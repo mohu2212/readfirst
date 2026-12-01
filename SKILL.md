@@ -30,7 +30,7 @@ Before writing or changing code in any workflow, skim `references/engineering-pr
 ## 2. Core loop (every workflow)
 
 1. **Read** — inspect the relevant code, config, tests and recent history before proposing anything. Find the project's own conventions (structure, naming, state management, error handling, test style).
-2. **Locate** — find where the change or the fault actually lives. The place a symptom appears is often not where it starts.
+2. **Locate** — find where the change or the fault actually lives. The place a symptom appears is often not where it starts. If that place is generated code, the real location is its source of truth — see "Generated code" in `references/engineering-principles.md`.
 3. **Propose** — state the plan, the files you expect to touch, the risks, and what you will *not* change. For small, low-risk edits this can be two lines; for anything larger, wait for the user's go-ahead.
 4. **Implement** — the smallest change that solves the problem, in the project's existing style. No drive-by rewrites.
 5. **Verify** — run the tests, the build, the linter, or the exact repro. Read your own diff.
@@ -76,5 +76,6 @@ Use the templates in `templates/` for investigations, feature plans and reviews.
 - Introducing a new architecture, pattern or library when the project already has one that works.
 - Fixing the symptom (adding a null check, a retry, a `try/catch` that swallows) instead of the cause.
 - Rewriting whole files to change three lines.
+- Hand-editing generated files that the next build will overwrite.
 - Tests that only assert the mock was called, or that can't fail.
 - Declaring victory because "it compiles".
