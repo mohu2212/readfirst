@@ -23,5 +23,9 @@
 - Verified: <tests run and results; repro re-run>
 - Not verified: <what you couldn't check and how to check it>
 
+<!-- Only when the source of truth is a visual editor (e.g. FlutterFlow) -->
+**Change in the editor:** <page> → <widget> → <action / property>, or Custom Code `<file>` / `<function>` — write "Not identified" for any part the evidence doesn't show
+**Confirm on device:** open <screen> → <exact user action> → expect <result> (device / environment: <if known>)
+
 ## Open items
 - <remaining risks, related issues found but not fixed, follow-ups>

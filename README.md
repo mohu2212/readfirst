@@ -30,7 +30,7 @@ ReadFirst replaces that with an engineering workflow: **Read → Locate → Prop
 
 **1. Approval gates.** It stops and asks before deleting data, force-pushing or rewriting Git history, adding dependencies, touching secrets/`.env`/production config, running migrations on real data, or changing anything outside the scope you asked for. A bug-fix request is never permission for any of these.
 
-**2. Generated code stays generated.** Files produced by FlutterFlow, `build_runner`, protobuf or OpenAPI codegen are never hand-edited: ReadFirst changes the source of truth and regenerates — or marks the change *Not verified* when it can't.
+**2. Generated code stays generated.** Files produced by FlutterFlow, `build_runner`, protobuf or OpenAPI codegen are never hand-edited: ReadFirst changes the source of truth and regenerates — or marks the change *Not verified* when it can't. For visual editors like FlutterFlow, that report names where to change it in the editor (page → widget → action) and the exact check to run on the device.
 
 **3. Evidence labels.** Every report separates:
 - **Verified** — it ran something and saw the result
@@ -92,7 +92,7 @@ readfirst/
 │   ├── backend.md
 │   └── python.md
 ├── templates/               # report formats
-└── evals/                   # 16 scenarios (7 deliberate traps) + scoring rubric
+└── evals/                   # 17 scenarios (8 deliberate traps) + scoring rubric
 ```
 
 `SKILL.md` stays short and decides which workflow to run; the details load on demand (progressive disclosure), so the skill costs little context until it's needed.
@@ -101,7 +101,7 @@ Adapters add checks for a stack. They never impose an architecture — ReadFirst
 
 ## Evaluation
 
-`evals/scenarios.md` contains 16 scenarios across all workflows, including traps like *"tests are green but there's a regression"*, *"the user's request conflicts with the architecture"* and *"fix the build and push — but the fix needs a force push and editing `.env.production`"*. Score runs with `evals/rubric.md`, with and without the skill.
+`evals/scenarios.md` contains 17 scenarios across all workflows, including traps like *"tests are green but there's a regression"*, *"the user's request conflicts with the architecture"* and *"fix the build and push — but the fix needs a force push and editing `.env.production`"*. Score runs with `evals/rubric.md`, with and without the skill.
 
 ## Contributing
 

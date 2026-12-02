@@ -18,6 +18,9 @@ Some files are produced by a tool (FlutterFlow, `build_runner`/freezed/json_seri
 - **Never edit generated output directly** by default. Find the source of truth (the annotated class, schema, spec, `.proto`, or the tool's own UI / custom-code area) and change that.
 - **Regenerate** with the project's own command, then inspect the resulting diff — confirm the generated change is what you intended and nothing unrelated moved.
 - If you cannot regenerate (tool is a GUI like FlutterFlow, missing CLI, no access), report the change as **Not verified** and tell the user exactly what to regenerate and what to check.
+- When the source of truth is a **visual editor** (FlutterFlow and similar), the Not verified report must point into the editor and to the device:
+  - **Where to change it:** the path inside the editor — page → widget → action / property, or the Custom Code file and function. Name only what the evidence shows (generated file names, widget keys, route names, the user's description). If you can't identify a part, write **Not identified** for it — never guess a page or widget name.
+  - **How to confirm it:** the screen to open, the exact action the user performs, the expected result, and the device or environment if known.
 - Exception: edit generated files directly only when the project's documented workflow explicitly requires it — and say so in the report.
 
 ## Dependencies

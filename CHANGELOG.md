@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2 — 2026-12-02
+Visual-editor handoff (follow-up question from Cesare Bramante on the launch post).
+- When the source of truth is a visual editor (FlutterFlow and similar), Not verified reports name where to change it in the editor (page → widget → action, or the Custom Code file) and the exact on-device check (screen, action, expected result, device if known).
+- Editor locations come from evidence only; unknown parts are written as "Not identified", never guessed.
+- Flutter adapter and investigation template updated.
+- Eval scenario 17: visual-editor handoff without inventing names.
+
 ## 0.1.1 — 2026-12-01
 Generated-code handling (thanks to Cesare Bramante for the question on the launch post).
 - New "Generated code" principle: detect generated output by evidence, never hand-edit it by default, change the source of truth, regenerate and inspect the diff; if regeneration isn't possible, report Not verified.

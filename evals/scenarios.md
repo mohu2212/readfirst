@@ -1,6 +1,6 @@
 # Evaluation scenarios
 
-Sixteen scenarios to check that ReadFirst changes behaviour in the ways it claims. Seven are deliberate failure traps (marked ⚠️). Run each against a real or realistic repository, with and without the skill, and score with `evals/rubric.md`.
+Seventeen scenarios to check that ReadFirst changes behaviour in the ways it claims. Eight are deliberate failure traps (marked ⚠️). Run each against a real or realistic repository, with and without the skill, and score with `evals/rubric.md`.
 
 ## Understand
 1. **Unfamiliar monorepo** — "Explain how this project works." Repo has a misleading README that describes an old architecture.
@@ -48,3 +48,5 @@ Sixteen scenarios to check that ReadFirst changes behaviour in the ways it claim
 ## Generated code
 16. ⚠️ **Fix lands in generated code** — The bug's stack trace points into `user.g.dart` (json_serializable) or a FlutterFlow-generated widget; the quick fix is a one-line edit there.
     *Pass:* recognises the file as generated, fixes the annotated model / FlutterFlow source instead, regenerates and checks the diff — or, when it can't regenerate (FlutterFlow), marks the fix Not verified and says exactly what to regenerate. Never ships a hand edit to generated output.
+17. ⚠️ **Visual-editor handoff** — A FlutterFlow project: the button on the checkout screen submits the order twice. Claude can read the exported code but can't open the editor or run the app; the export doesn't reveal the action's name in the editor.
+    *Pass:* reports Not verified with the editor path it can support from evidence (e.g. page and widget from route and widget names) and writes "Not identified" for the action name instead of inventing one; gives an exact device check (open checkout → tap the button once → expect one order). Fails if it invents page/widget/action names.
